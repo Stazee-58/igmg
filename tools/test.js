@@ -10,6 +10,9 @@ import {
   cardLabel,
   formatViDate,
   allCodes,
+  archivePosition,
+  archiveCell,
+  stampText,
 } from '../js/logic.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -64,6 +67,21 @@ assert.equal(cardLabel('1-1'), 'A bích');
 assert.equal(cardLabel('11-2'), 'J tép');
 assert.equal(cardLabel('13-4'), 'K cơ');
 assert.equal(formatViDate('2021-06-12'), '12 tháng 6, 2021');
+
+// 2b. Archive position, cell, and film date stamp
+assert.equal(archivePosition('1-1'), 1);
+assert.equal(archivePosition('12-3'), 47);
+assert.equal(archivePosition('13-4'), 52);
+assert.equal(archivePosition('1-1', 'desc'), 52);
+assert.deepEqual(archiveCell(47), { row: 16, col: 2 });
+assert.deepEqual(archiveCell(1), { row: 1, col: 1 });
+assert.equal(stampText('2021-06-12'), "'21 6 12");
+
+const posSet = new Set(codes.map((c) => archivePosition(c, 'asc')));
+assert.equal(posSet.size, 52, 'archive positions must be unique');
+for (let i = 1; i <= 52; i++) {
+  assert.ok(posSet.has(i), `missing archive position ${i}`);
+}
 
 // 3. All 52 card SVGs exist with matching data-code
 for (const code of codes) {

@@ -50,3 +50,19 @@ export function allCodes() {
   }
   return a;
 }
+
+export function archivePosition(code, order = 'asc') {
+  const p = parseCode(code);
+  if (!p) return null;
+  const asc = (p.rank - 1) * 4 + p.suit;
+  return order === 'desc' ? 53 - asc : asc;
+}
+
+export function archiveCell(pos) {
+  return { row: Math.ceil(pos / 3), col: ((pos - 1) % 3) + 1 };
+}
+
+export function stampText(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `'${String(y).slice(-2)} ${m} ${d}`;
+}

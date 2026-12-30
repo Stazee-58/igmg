@@ -1,4 +1,4 @@
-const CACHE = 'loi-tien-doan-v1';
+const CACHE = 'loi-tien-doan-v2';
 
 const STATIC_ASSETS = [
   './',

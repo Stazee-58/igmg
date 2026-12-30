@@ -1,4 +1,11 @@
 export default {
+  // 'ig': diễn trên Instagram thật (hiện gợi ý vị trí trong Lưu trữ ở ô "bài viết")
+  // 'post': hiện màn hình bài đăng ngay trong web app mây
+  mode: 'ig',
+  // 'asc': A bích nằm đầu tiên (ô trên-trái) trong Kho lưu trữ. Nếu ngược lại, đổi thành 'desc'
+  archiveOrder: 'asc',
+  // Caption dùng khi đăng 52 bài lên Instagram thật
+  igCaption: 'Chụp ngày 12.6.2021. Một ngày nào đó, bạn sẽ nghĩ đến lá này. 🔮',
   appName: 'mây',
   username: 'ao.thuat.gia',
   displayName: 'Minh Ảo Thuật',

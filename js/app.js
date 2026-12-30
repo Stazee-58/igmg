@@ -9,6 +9,8 @@ import {
   cardLabel,
   formatViDate,
   allCodes,
+  archivePosition,
+  archiveCell,
 } from './logic.js';
 
 const STORAGE_KEY = 'ltd_state';
@@ -25,6 +27,7 @@ const postSection = document.getElementById('post');
 const postHeader = document.getElementById('postHeader');
 const cardImg = document.getElementById('cardImg');
 const postDateEl = document.getElementById('postDate');
+const statPostsEl = document.getElementById('statPosts');
 
 const trainLayer = document.getElementById('trainLayer');
 const trainBanner = document.getElementById('trainBanner');
@@ -86,7 +89,7 @@ function populateConfig() {
   document.getElementById('profileAvatar').style.backgroundImage = avatarBg;
   document.getElementById('postAvatar').style.backgroundImage = avatarBg;
 
-  document.getElementById('statPosts').textContent = String(CONFIG.fillers.length + 1);
+  resetPostsStat();
   document.getElementById('statFollowers').textContent = CONFIG.stats.followers;
   document.getElementById('statFollowing').textContent = CONFIG.stats.following;
 
@@ -162,6 +165,10 @@ function clearState() {
   }
 }
 
+function resetPostsStat() {
+  statPostsEl.textContent = String(CONFIG.fillers.length + 1);
+}
+
 function showIdle() {
   if (revealTimer) {
     clearTimeout(revealTimer);
@@ -171,6 +178,7 @@ function showIdle() {
   pendingRank = null;
   postSection.hidden = true;
   idleSection.hidden = false;
+  resetPostsStat();
   clearState();
   window.scrollTo(0, 0);
   if (isTrain) renderTrainGrid();
@@ -270,6 +278,7 @@ function handleIdleLongPress() {
     clearTimeout(revealTimer);
     revealTimer = null;
   }
+  resetPostsStat();
   vibrate([30, 60, 30]);
   if (isTrain) {
     showTrainToast('Đã xóa, nhập lại', '');
@@ -299,19 +308,36 @@ function handleIdleTap(x, y) {
   const suit = zoneToSuit(x, y, w, h);
   const code = makeCode(pendingRank, suit);
   pendingRank = null;
-  vibrate(10);
 
   if (isTrain) {
+    vibrate(10);
     trainTotal += 1;
     const ok = code === trainTarget;
     if (ok) trainHits += 1;
     const label = cardLabel(code);
-    showTrainToast(ok ? `✓ Đúng: ${label}` : `✗ Nhập ${label} (cần ${cardLabel(trainTarget)})`, ok ? 'ok' : 'bad');
+    let extra = '';
+    if (CONFIG.mode === 'ig') {
+      const pos = archivePosition(code, CONFIG.archiveOrder);
+      const cell = archiveCell(pos);
+      extra = ` → Lưu trữ #${pos} (hàng ${cell.row}, cột ${cell.col})`;
+    }
+    showTrainToast(
+      ok ? `✓ Đúng: ${label}${extra}` : `✗ Nhập ${label} (cần ${cardLabel(trainTarget)})${extra}`,
+      ok ? 'ok' : 'bad'
+    );
     pickRandomTarget();
     renderTrainGrid();
     return;
   }
 
+  if (CONFIG.mode === 'ig') {
+    const pos = archivePosition(code, CONFIG.archiveOrder);
+    statPostsEl.textContent = String(pos);
+    vibrate([10, 80, 10]);
+    return;
+  }
+
+  vibrate(10);
   saveState({ screen: 'post', code });
   if (revealTimer) clearTimeout(revealTimer);
   revealTimer = setTimeout(() => {
@@ -403,6 +429,9 @@ if (isTrain) {
   showIdle();
   pickRandomTarget();
   renderTrainGrid();
+} else if (CONFIG.mode === 'ig') {
+  clearState();
+  showIdle();
 } else {
   const saved = loadState();
   if (saved) {

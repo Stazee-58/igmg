@@ -113,4 +113,45 @@ npm test      # Kiểm tra bản đồ vùng chạm, 52 mã, SVG, SW và manifes
 npm run serve # Chạy thử cục bộ tại http://localhost:8080
 ```
 
-> Phương án dự phòng diễn trực tiếp trên Instagram thật (lưu trữ 52 bài và bỏ lưu trữ thủ công) nằm ngoài phạm vi web app này.
+> Phương án dự phòng diễn trực tiếp trên Instagram thật (lưu trữ 52 bài và bỏ lưu trữ thủ công) nằm ở mục dưới đây.
+
+## 8. Diễn trên Instagram thật (`mode: 'ig'`)
+
+Khi `config.js` đặt `mode: 'ig'` (mặc định hiện tại), web app **mây** đóng vai trò bàn phím nhập mã kín đáo và không mở bài đăng nội bộ.
+
+### Chuẩn bị ảnh & đăng bài
+1. Chạy lệnh tạo 52 ảnh JPG 1080×1080 có **tem ngày kiểu máy phim** (`'21 6 12`) và tệp hướng dẫn:
+   ```bash
+   npm run gen:ig
+   ```
+   Thư mục `ig-upload/` được tạo sẵn trên máy (đã bỏ qua khỏi Git để repo gọn nhẹ). Đồng bộ qua OneDrive, AirDrop, Zalo hoặc Drive sang điện thoại.
+2. Dùng tài khoản riêng hoặc tài khoản chính.
+3. Đăng **đúng thứ tự từ `13-4.jpg` (K cơ) ngược về `1-1.jpg` (A bích)**, mỗi lần 1 bài, dán cùng một caption từ `config.js` (`igCaption`) hoặc `ig-upload/HUONG-DAN-DANG.txt`.
+4. Sau mỗi bài, nhấn `···` → **Lưu trữ** ngay lập tức.
+5. Kiểm tra thứ tự trong **Trang cá nhân → ☰ → Kho lưu trữ → Bài viết**:
+   - Nếu **A bích** nằm ở ô trên-trái đầu tiên: giữ `archiveOrder: 'asc'`.
+   - Nếu ngược lại (**K cơ** nằm đầu): đổi `archiveOrder: 'desc'` trong `config.js`.
+
+> **Lưu ý trung thực về ngày đăng**: Instagram **không cho lùi ngày đăng**. Ngày hiển thị thật của bài trên Instagram vẫn là ngày bạn tải ảnh lên (hôm nay). Ngày cũ chỉ xuất hiện dưới dạng tem ngày trên ảnh và dòng chữ trong caption — vì vậy nên đăng sẵn càng sớm càng tốt trước khi diễn.
+
+### Luồng diễn trên Instagram thật
+1. Mở **mây** trên điện thoại và nhập mã 2 lần chạm theo bản đồ 3×5 và 2×2 ở trên.
+2. Nhìn kín đáo con số ở ô **“bài viết”** — đó là **vị trí N** của lá bài trong **Kho lưu trữ**:
+   - **Hàng** = `⌈N / 3⌉` (làm tròn lên)
+   - **Cột** = `((N - 1) mod 3) + 1`
+
+   | Lá bài | Vị trí `N` | Hàng | Cột |
+   | :--- | :---: | :---: | :---: |
+   | A bích (`1-1`) | 1 | 1 | 1 |
+   | Q rô (`12-3`) | 47 | 16 | 2 |
+   | K cơ (`13-4`) | 52 | 18 | 1 |
+
+3. Chuyển sang **Instagram → Kho lưu trữ → đúng bài ở hàng/cột đó → `···` → Hiển thị trên trang cá nhân**.
+4. Đưa máy cho khán giả xem bài đăng.
+5. Sau tiết mục, bấm **Lưu trữ** lại bài đó và nhấn giữ 0,7 giây trên **mây** để đưa số “bài viết” về mặc định.
+
+### Luyện tập & giới hạn API
+- Mở `?train=1`: thông báo kết quả sẽ kèm luôn vị trí trong Lưu trữ, ví dụ: `✓ Đúng: Q rô → Lưu trữ #47 (hàng 16, cột 2)`.
+- API chính thức của Instagram **không có chức năng lưu trữ/bỏ lưu trữ bài tự động**, nên bước bỏ lưu trữ được làm thủ công để an toàn tài khoản.
+
+> Nếu muốn quay lại dùng màn hình bài đăng nội bộ của **mây**, chỉ cần đổi `mode: 'post'` trong `config.js` và tăng phiên bản `CACHE` trong `sw.js`.
