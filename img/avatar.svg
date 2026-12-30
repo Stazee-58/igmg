@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E9F9A"/>
+      <stop offset="100%" stop-color="#0B6E75"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#bg)"/>
+  <circle cx="155" cy="48" r="26" fill="#FFFFFF" fill-opacity="0.14"/>
+  <circle cx="38" cy="158" r="34" fill="#FFFFFF" fill-opacity="0.10"/>
+  <!-- Minimalist silhouette portrait -->
+  <circle cx="100" cy="84" r="31" fill="#F4F6F5"/>
+  <path d="M40 198 C42 150 68 128 100 128 C132 128 158 150 160 198 Z" fill="#F4F6F5"/>
+  <!-- Small minimalist bow/hat brim accent -->
+  <rect x="64" y="54" width="72" height="8" rx="4" fill="#1A2B2B"/>
+  <rect x="76" y="28" width="48" height="30" rx="6" fill="#1A2B2B"/>
+  <rect x="76" y="49" width="48" height="5" fill="#0E9F9A"/>
+</svg>

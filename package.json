@@ -1,0 +1,10 @@
+{
+  "name": "loi-tien-doan",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "node tools/gen-cards.js && node tools/gen-icons.js",
+    "test": "node tools/test.js",
+    "serve": "npx --yes http-server -p 8080 -c-1"
+  }
+}
