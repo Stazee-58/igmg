@@ -13,6 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="icons/logo.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ig.css">
 </head>
 <body>
   <div class="app-shell">
@@ -202,6 +203,262 @@
           <div class="more-posts-grid" id="morePostsGrid"></div>
         </section>
       </main>
+    </section>
+
+    <!-- Giao diện giả lập Instagram: Trang cá nhân (màn hình chờ) -->
+    <section id="igIdle" class="ig-screen" hidden>
+      <header class="ig-topbar">
+        <div class="ig-topbar-left">
+          <span class="ig-topbar-user" id="igTopUser">ao.thuat.gia</span>
+          <span class="ig-topbar-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </span>
+        </div>
+        <div class="ig-topbar-actions" aria-hidden="true">
+          <span class="ig-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <path d="M12 8v8M8 12h8"/>
+            </svg>
+          </span>
+          <span class="ig-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </span>
+        </div>
+      </header>
+
+      <main class="ig-main">
+        <div class="ig-profile-row">
+          <div class="ig-avatar" id="igAvatar"></div>
+          <div class="ig-stats">
+            <div class="ig-stat"><strong id="igStatPosts">13</strong><span>bài viết</span></div>
+            <div class="ig-stat"><strong id="igStatFollowers">1.248</strong><span>người theo dõi</span></div>
+            <div class="ig-stat"><strong id="igStatFollowing">310</strong><span>đang theo dõi</span></div>
+          </div>
+        </div>
+
+        <div class="ig-bio-block">
+          <div class="ig-name" id="igName">Minh Ảo Thuật</div>
+          <div class="ig-category" id="igCategory">Nghệ sĩ</div>
+          <p class="ig-bio" id="igBio"></p>
+        </div>
+
+        <div class="ig-btn-row" aria-hidden="true">
+          <div class="ig-btn">Chỉnh sửa</div>
+          <div class="ig-btn">Chia sẻ trang cá nhân</div>
+          <div class="ig-btn-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9.5" cy="8.5" r="3.2"/>
+              <path d="M3.5 19a6 6 0 0 1 12 0"/>
+              <path d="M18.5 8v5M16 10.5h5"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="ig-highlights" id="igHighlights"></div>
+
+        <div class="ig-tabs" aria-hidden="true">
+          <span class="ig-tab active">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18"/>
+              <path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>
+            </svg>
+          </span>
+          <span class="ig-tab">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <path d="M3 8.5h18M8.5 3l3 5.5M14.5 3l3 5.5"/>
+              <polygon points="10.2,12 15.8,15 10.2,18" fill="none"/>
+            </svg>
+          </span>
+          <span class="ig-tab">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="3"/>
+              <circle cx="12" cy="11" r="3"/>
+              <path d="M6.8 20a5.4 5.4 0 0 1 10.4 0"/>
+            </svg>
+          </span>
+        </div>
+
+        <div class="ig-grid" id="igGrid"></div>
+      </main>
+
+      <nav class="ig-tabbar" aria-hidden="true">
+        <span class="ig-tabbar-item">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+            <path d="M12 2.6l9.2 7.8a1 1 0 0 1 .3.72V20.5a1 1 0 0 1-1 1h-5.6a.6.6 0 0 1-.6-.6v-5.7a2.3 2.3 0 0 0-4.6 0v5.7a.6.6 0 0 1-.6.6H3.5a1 1 0 0 1-1-1v-9.38a1 1 0 0 1 .3-.72L12 2.6z"/>
+          </svg>
+        </span>
+        <span class="ig-tabbar-item">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"/>
+            <path d="M20.5 20.5l-4.2-4.2"/>
+          </svg>
+        </span>
+        <span class="ig-tabbar-item">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <path d="M12 8v8M8 12h8"/>
+          </svg>
+        </span>
+        <span class="ig-tabbar-item">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <polygon points="10,8.5 16,12 10,15.5" fill="none"/>
+          </svg>
+        </span>
+        <span class="ig-tabbar-item">
+          <span class="ig-tabbar-avatar" id="igTabAvatarIdle"></span>
+        </span>
+      </nav>
+    </section>
+
+    <!-- Giao diện giả lập Instagram: Bài đăng -->
+    <section id="igPost" class="ig-screen" hidden>
+      <header class="ig-post-header" id="igPostHeader">
+        <span class="ig-post-back" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 5l-7 7 7 7"/>
+          </svg>
+        </span>
+        <div class="ig-post-header-center">
+          <div class="ig-post-header-user" id="igPostHeaderUser">AO.THUAT.GIA</div>
+          <div class="ig-post-header-title">Bài viết</div>
+        </div>
+        <span class="ig-post-spacer" aria-hidden="true"></span>
+      </header>
+
+      <main class="ig-main">
+        <article class="ig-post-article">
+          <div class="ig-post-author">
+            <div class="ig-post-author-avatar" id="igPostAvatar"></div>
+            <div class="ig-post-author-meta">
+              <div class="ig-post-author-name" id="igPostAuthor">ao.thuat.gia</div>
+              <div class="ig-post-author-loc" id="igPostLoc">Sài Gòn</div>
+            </div>
+            <span class="ig-post-more" aria-hidden="true">···</span>
+          </div>
+
+          <div id="igCardImg" class="ig-post-media" role="img" aria-label="Ảnh bài đăng"></div>
+
+          <div class="ig-post-actions" aria-hidden="true">
+            <div class="ig-post-actions-left">
+              <span class="ig-icon">
+                <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20.5s-7.8-4.8-9.5-9.5C1.5 7.4 3.8 4.2 7 4.2c1.9 0 3.5 1 5 2.7 1.5-1.7 3.1-2.7 5-2.7 3.2 0 5.5 3.2 4.5 6.8-1.7 4.7-9.5 9.5-9.5 9.5z"/>
+                </svg>
+              </span>
+              <span class="ig-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.5 11.8c0 4.6-3.8 8.2-8.5 8.2-1.2 0-2.4-.2-3.4-.7L3.5 20.5l1.3-4.1A8 8 0 0 1 3.5 11.8C3.5 7.2 7.3 3.5 12 3.5s8.5 3.7 8.5 8.3z"/>
+                </svg>
+              </span>
+              <span class="ig-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 4L10 14"/>
+                  <path d="M21 4l-6.8 16.5-4.2-6.5-6.5-4.2L21 4z"/>
+                </svg>
+              </span>
+            </div>
+            <span class="ig-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5.5 3.5h13v17L12 15.8l-6.5 4.7v-17z"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="ig-post-body">
+            <div class="ig-likes" id="igLikes">1.204 lượt thích</div>
+            <p class="ig-caption">
+              <strong id="igCaptionUser">ao.thuat.gia</strong>
+              <span id="igCaption"></span>
+            </p>
+            <div class="ig-comments-link" id="igComments">Xem tất cả 48 bình luận</div>
+            <div class="ig-date" id="igPostDate"></div>
+          </div>
+        </article>
+
+        <article class="ig-post-article" id="igNextPost">
+          <div class="ig-post-author">
+            <div class="ig-post-author-avatar" id="igNextAvatar"></div>
+            <div class="ig-post-author-meta">
+              <div class="ig-post-author-name" id="igNextAuthor">ao.thuat.gia</div>
+              <div class="ig-post-author-loc" id="igNextLoc">Sài Gòn</div>
+            </div>
+            <span class="ig-post-more" aria-hidden="true">···</span>
+          </div>
+
+          <div id="igNextImg" class="ig-post-media"></div>
+
+          <div class="ig-post-actions" aria-hidden="true">
+            <div class="ig-post-actions-left">
+              <span class="ig-icon">
+                <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20.5s-7.8-4.8-9.5-9.5C1.5 7.4 3.8 4.2 7 4.2c1.9 0 3.5 1 5 2.7 1.5-1.7 3.1-2.7 5-2.7 3.2 0 5.5 3.2 4.5 6.8-1.7 4.7-9.5 9.5-9.5 9.5z"/>
+                </svg>
+              </span>
+              <span class="ig-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.5 11.8c0 4.6-3.8 8.2-8.5 8.2-1.2 0-2.4-.2-3.4-.7L3.5 20.5l1.3-4.1A8 8 0 0 1 3.5 11.8C3.5 7.2 7.3 3.5 12 3.5s8.5 3.7 8.5 8.3z"/>
+                </svg>
+              </span>
+              <span class="ig-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 4L10 14"/>
+                  <path d="M21 4l-6.8 16.5-4.2-6.5-6.5-4.2L21 4z"/>
+                </svg>
+              </span>
+            </div>
+            <span class="ig-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5.5 3.5h13v17L12 15.8l-6.5 4.7v-17z"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="ig-post-body">
+            <div class="ig-likes" id="igNextLikes">873 lượt thích</div>
+            <p class="ig-caption">
+              <strong id="igNextCaptionUser">ao.thuat.gia</strong>
+              <span id="igNextCaption"></span>
+            </p>
+            <div class="ig-date" id="igNextDate"></div>
+          </div>
+        </article>
+      </main>
+
+      <nav class="ig-tabbar" aria-hidden="true">
+        <span class="ig-tabbar-item">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z"/>
+          </svg>
+        </span>
+        <span class="ig-tabbar-item">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"/>
+            <path d="M20.5 20.5l-4.2-4.2"/>
+          </svg>
+        </span>
+        <span class="ig-tabbar-item">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <path d="M12 8v8M8 12h8"/>
+          </svg>
+        </span>
+        <span class="ig-tabbar-item">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <polygon points="10,8.5 16,12 10,15.5" fill="none"/>
+          </svg>
+        </span>
+        <span class="ig-tabbar-item">
+          <span class="ig-tabbar-avatar" id="igTabAvatarPost"></span>
+        </span>
+      </nav>
     </section>
   </div>
 

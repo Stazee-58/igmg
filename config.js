@@ -1,7 +1,27 @@
 export default {
+  // 'fake': giao diện giả lập Instagram ngay trên web (mặc định, cho phép giả ngày đăng)
+  // 'post': giao diện mạng xã hội mây nội bộ kèm bài đăng
   // 'ig': diễn trên Instagram thật (hiện gợi ý vị trí trong Lưu trữ ở ô "bài viết")
-  // 'post': hiện màn hình bài đăng ngay trong web app mây
-  mode: 'ig',
+  mode: 'fake',
+  // Cấu hình riêng cho giao diện giả lập Instagram (mode: 'fake')
+  fake: {
+    category: 'Nghệ sĩ',
+    location: 'Sài Gòn',
+    postsCount: null, // null => tự tính = fillers.length + 1
+    dateFormat: 'vi', // 'vi' => "12 tháng 6, 2021", 'en' => "June 12, 2021"
+    highlights: [
+      { label: 'Sài Gòn', emoji: '🌆', bg: 'linear-gradient(145deg, #2C3E50 0%, #4CA1AF 100%)' },
+      { label: 'Hậu trường', emoji: '🎩', bg: 'linear-gradient(145deg, #434343 0%, #1F1F1F 100%)' },
+      { label: 'Du lịch', emoji: '✈️', bg: 'linear-gradient(145deg, #0E9F9A 0%, #2B6CB0 100%)' },
+      { label: 'Bạn bè', emoji: '🫶', bg: 'linear-gradient(145deg, #D38312 0%, #A83279 100%)' },
+    ],
+    nextPost: {
+      fillerIndex: 1,
+      likes: '873',
+      caption: 'Chiều muộn 🌅',
+      date: '2021-05-30',
+    },
+  },
   // 'asc': A bích nằm đầu tiên (ô trên-trái) trong Kho lưu trữ. Nếu ngược lại, đổi thành 'desc'
   archiveOrder: 'asc',
   // Caption dùng khi đăng 52 bài lên Instagram thật
@@ -29,6 +49,8 @@ export default {
   // Đổi thành `code => \`cards/${code}.jpg\`` nếu bạn thay bằng ảnh chụp thật
   cardPath: (code) => `cards/${code}.svg`,
   haptics: true,
+  // Để trông thật hơn, chép ảnh của bạn vào img/feed/ rồi thêm img: 'img/feed/1.jpg' vào từng mục.
+  // Khi có img, ô sẽ hiển thị ảnh thật thay vì màu nền và emoji.
   fillers: [
     { bg: 'linear-gradient(145deg, #2C3E50 0%, #4CA1AF 100%)', label: '☕', sub: 'Sáng Q1' },
     { bg: 'linear-gradient(145deg, #F2994A 0%, #F2C94C 100%)', label: '🌅', sub: 'Chiều muộn' },

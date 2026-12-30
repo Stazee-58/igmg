@@ -36,9 +36,19 @@ export function cardLabel(code) {
   return p ? `${RANKS[p.rank - 1]} ${SUITS[p.suit - 1].name}` : '';
 }
 
+const EN_MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
 export function formatViDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
   return `${d} tháng ${m}, ${y}`;
+}
+
+export function formatEnDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${EN_MONTHS[m - 1]} ${d}, ${y}`;
 }
 
 export function allCodes() {

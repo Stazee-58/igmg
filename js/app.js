@@ -8,6 +8,7 @@ import {
   parseCode,
   cardLabel,
   formatViDate,
+  formatEnDate,
   allCodes,
   archivePosition,
   archiveCell,
@@ -21,6 +22,7 @@ const POST_LONG_MS = 1000;
 const POST_DELAY_MS = 250;
 
 const isTrain = new URLSearchParams(window.location.search).get('train') === '1';
+const FAKE = CONFIG.mode === 'fake';
 
 const idleSection = document.getElementById('idle');
 const postSection = document.getElementById('post');
@@ -28,6 +30,16 @@ const postHeader = document.getElementById('postHeader');
 const cardImg = document.getElementById('cardImg');
 const postDateEl = document.getElementById('postDate');
 const statPostsEl = document.getElementById('statPosts');
+
+const igIdle = document.getElementById('igIdle');
+const igPost = document.getElementById('igPost');
+const igPostHeader = document.getElementById('igPostHeader');
+const igCardImg = document.getElementById('igCardImg');
+const igPostDate = document.getElementById('igPostDate');
+
+const S = FAKE
+  ? { idle: igIdle, post: igPost, header: igPostHeader, img: igCardImg, date: igPostDate }
+  : { idle: idleSection, post: postSection, header: postHeader, img: cardImg, date: postDateEl };
 
 const trainLayer = document.getElementById('trainLayer');
 const trainBanner = document.getElementById('trainBanner');
@@ -59,23 +71,132 @@ function vibrate(pattern) {
   }
 }
 
-function makeTileElement(item) {
+function formatDate(iso) {
+  if (FAKE && CONFIG.fake?.dateFormat === 'en') {
+    return formatEnDate(iso);
+  }
+  return formatViDate(iso);
+}
+
+function makeTileElement(item, baseClass = 'tile') {
   const tile = document.createElement('div');
-  tile.className = item.darkText ? 'tile dark-text' : 'tile';
+  if (item.img) {
+    tile.className = baseClass;
+    tile.style.backgroundImage = `url("${item.img}")`;
+    tile.style.backgroundSize = 'cover';
+    tile.style.backgroundPosition = 'center';
+    return tile;
+  }
+
+  tile.className = item.darkText ? `${baseClass} dark-text` : baseClass;
   tile.style.background = item.bg;
 
   const emoji = document.createElement('div');
-  emoji.className = 'tile-emoji';
+  emoji.className = baseClass === 'ig-tile' ? 'ig-tile-emoji' : 'tile-emoji';
   emoji.textContent = item.label || '';
   tile.appendChild(emoji);
 
   if (item.sub) {
     const sub = document.createElement('div');
-    sub.className = 'tile-sub';
+    sub.className = baseClass === 'ig-tile' ? 'ig-tile-sub' : 'tile-sub';
     sub.textContent = item.sub;
     tile.appendChild(sub);
   }
   return tile;
+}
+
+function populateFake() {
+  const fk = CONFIG.fake || {};
+  const avatarBg = `url("${CONFIG.avatar}")`;
+  const postsCount = fk.postsCount ?? CONFIG.fillers.length + 1;
+
+  document.getElementById('igTopUser').textContent = CONFIG.username;
+  document.getElementById('igAvatar').style.backgroundImage = avatarBg;
+  document.getElementById('igTabAvatarIdle').style.backgroundImage = avatarBg;
+  document.getElementById('igTabAvatarPost').style.backgroundImage = avatarBg;
+  document.getElementById('igPostAvatar').style.backgroundImage = avatarBg;
+  document.getElementById('igNextAvatar').style.backgroundImage = avatarBg;
+
+  document.getElementById('igStatPosts').textContent = String(postsCount);
+  document.getElementById('igStatFollowers').textContent = CONFIG.stats.followers;
+  document.getElementById('igStatFollowing').textContent = CONFIG.stats.following;
+
+  document.getElementById('igName').textContent = CONFIG.displayName;
+  document.getElementById('igCategory').textContent = fk.category || '';
+  document.getElementById('igBio').textContent = CONFIG.bio;
+
+  const highlightsEl = document.getElementById('igHighlights');
+  highlightsEl.innerHTML = '';
+  for (const h of fk.highlights || []) {
+    const item = document.createElement('div');
+    item.className = 'ig-highlight-item';
+    const ring = document.createElement('div');
+    ring.className = 'ig-highlight-ring';
+    const inner = document.createElement('div');
+    inner.className = 'ig-highlight-inner';
+    inner.style.background = h.bg || '#efefef';
+    inner.textContent = h.emoji || '';
+    ring.appendChild(inner);
+    const label = document.createElement('div');
+    label.className = 'ig-highlight-label';
+    label.textContent = h.label || '';
+    item.appendChild(ring);
+    item.appendChild(label);
+    highlightsEl.appendChild(item);
+  }
+
+  const igGrid = document.getElementById('igGrid');
+  igGrid.innerHTML = '';
+  for (const item of CONFIG.fillers) {
+    igGrid.appendChild(makeTileElement(item, 'ig-tile'));
+  }
+
+  // Post screen
+  document.getElementById('igPostHeaderUser').textContent = CONFIG.username.toUpperCase();
+  document.getElementById('igPostAuthor').textContent = CONFIG.username;
+  document.getElementById('igPostLoc').textContent = fk.location || '';
+  document.getElementById('igLikes').textContent = `${CONFIG.likes} lượt thích`;
+  document.getElementById('igCaptionUser').textContent = CONFIG.username;
+  document.getElementById('igCaption').textContent = CONFIG.caption;
+  document.getElementById('igComments').textContent =
+    `Xem tất cả ${CONFIG.commentsCount} bình luận`;
+
+  // Next post for natural scrolling
+  const np = fk.nextPost;
+  const nextEl = document.getElementById('igNextPost');
+  if (np) {
+    nextEl.hidden = false;
+    const filler = CONFIG.fillers[np.fillerIndex ?? 0] || CONFIG.fillers[0];
+    document.getElementById('igNextAuthor').textContent = CONFIG.username;
+    document.getElementById('igNextLoc').textContent = fk.location || '';
+    const nextImg = document.getElementById('igNextImg');
+    nextImg.innerHTML = '';
+    if (filler.img) {
+      nextImg.className = 'ig-post-media';
+      nextImg.style.backgroundImage = `url("${filler.img}")`;
+      nextImg.style.backgroundSize = 'cover';
+      nextImg.style.backgroundPosition = 'center';
+    } else {
+      nextImg.className = filler.darkText ? 'ig-post-media dark-text' : 'ig-post-media';
+      nextImg.style.background = filler.bg;
+      const emoji = document.createElement('div');
+      emoji.className = 'ig-tile-emoji';
+      emoji.textContent = filler.label || '';
+      nextImg.appendChild(emoji);
+      if (filler.sub) {
+        const sub = document.createElement('div');
+        sub.className = 'ig-tile-sub';
+        sub.textContent = filler.sub;
+        nextImg.appendChild(sub);
+      }
+    }
+    document.getElementById('igNextLikes').textContent = `${np.likes} lượt thích`;
+    document.getElementById('igNextCaptionUser').textContent = CONFIG.username;
+    document.getElementById('igNextCaption').textContent = np.caption || '';
+    document.getElementById('igNextDate').textContent = formatDate(np.date);
+  } else {
+    nextEl.hidden = true;
+  }
 }
 
 function populateConfig() {
@@ -176,8 +297,11 @@ function showIdle() {
   }
   currentScreen = 'idle';
   pendingRank = null;
+  idleSection.hidden = true;
   postSection.hidden = true;
-  idleSection.hidden = false;
+  igIdle.hidden = true;
+  igPost.hidden = true;
+  S.idle.hidden = false;
   resetPostsStat();
   clearState();
   window.scrollTo(0, 0);
@@ -190,16 +314,19 @@ function showPost(code, { persist = true } = {}) {
 
   currentScreen = 'post';
   pendingRank = null;
-  cardImg.style.backgroundImage = `url("${CONFIG.cardPath(code)}")`;
+  S.img.style.backgroundImage = `url("${CONFIG.cardPath(code)}")`;
   const isoDate = (CONFIG.dates && CONFIG.dates[code]) || CONFIG.postDate;
-  postDateEl.textContent = formatViDate(isoDate);
+  S.date.textContent = formatDate(isoDate);
 
   if (persist) {
     saveState({ screen: 'post', code });
   }
 
   idleSection.hidden = true;
-  postSection.hidden = false;
+  postSection.hidden = true;
+  igIdle.hidden = true;
+  igPost.hidden = true;
+  S.post.hidden = false;
   window.scrollTo(0, 0);
 }
 
@@ -352,7 +479,7 @@ function onPointerDown(e) {
   clearLongPressTimer();
   longPressFired = false;
 
-  const inHeader = postHeader.contains(e.target);
+  const inHeader = S.header.contains(e.target);
   activePointer = {
     id: e.pointerId,
     x: e.clientX,
@@ -423,6 +550,12 @@ document.addEventListener('pointerup', onPointerUp, { passive: true });
 document.addEventListener('pointercancel', onPointerCancel, { passive: true });
 
 populateConfig();
+if (FAKE) {
+  populateFake();
+  document.body.classList.add('mode-fake');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', '#FFFFFF');
+}
 preloadCards();
 
 if (isTrain) {

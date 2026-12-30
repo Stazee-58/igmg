@@ -9,6 +9,7 @@ import {
   parseCode,
   cardLabel,
   formatViDate,
+  formatEnDate,
   allCodes,
   archivePosition,
   archiveCell,
@@ -67,6 +68,8 @@ assert.equal(cardLabel('1-1'), 'A bích');
 assert.equal(cardLabel('11-2'), 'J tép');
 assert.equal(cardLabel('13-4'), 'K cơ');
 assert.equal(formatViDate('2021-06-12'), '12 tháng 6, 2021');
+assert.equal(formatEnDate('2021-06-12'), 'June 12, 2021');
+assert.equal(formatEnDate('2020-01-05'), 'January 5, 2020');
 
 // 2b. Archive position, cell, and film date stamp
 assert.equal(archivePosition('1-1'), 1);

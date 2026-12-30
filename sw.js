@@ -1,4 +1,4 @@
-const CACHE = 'loi-tien-doan-v2';
+const CACHE = 'loi-tien-doan-v3';
 
 const STATIC_ASSETS = [
   './',
@@ -6,6 +6,7 @@ const STATIC_ASSETS = [
   'manifest.webmanifest',
   'config.js',
   'css/style.css',
+  'css/ig.css',
   'js/app.js',
   'js/logic.js',
   'img/avatar.svg',

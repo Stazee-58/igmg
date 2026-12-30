@@ -115,9 +115,33 @@ npm run serve # Chạy thử cục bộ tại http://localhost:8080
 
 > Phương án dự phòng diễn trực tiếp trên Instagram thật (lưu trữ 52 bài và bỏ lưu trữ thủ công) nằm ở mục dưới đây.
 
-## 8. Diễn trên Instagram thật (`mode: 'ig'`)
+## 8. Chế độ giao diện giả lập Instagram (`mode: 'fake'`, mặc định)
 
-Khi `config.js` đặt `mode: 'ig'` (mặc định hiện tại), web app **mây** đóng vai trò bàn phím nhập mã kín đáo và không mở bài đăng nội bộ.
+Khi `config.js` đặt `mode: 'fake'`, web app hiển thị giao diện mô phỏng trang cá nhân và bài đăng kiểu Instagram ngay trong PWA để **tùy chỉnh ngày đăng cũ tự do** (không dùng Instagram thật).
+
+> **Lưu ý**: Màn hình này chỉ mô phỏng bố cục, màu sắc và kiểu chữ (không gắn logo Instagram hay tài nguyên của Meta). Chỉ dùng cho mục đích biểu diễn ảo thuật.
+
+### Luồng diễn
+1. Mở app ở màn hình chờ (trang cá nhân giả lập).
+2. Khán giả chọn lá bài bất kỳ.
+3. Chạm ẩn 2 lần (lưới 3×5 chọn số, 4 góc chọn chất — **bản đồ giữ nguyên như mục 2**).
+4. Sau 0,25 giây, bài đăng đúng lá bài hiện ra kèm ngày cũ đã cài sẵn (cùng một bài tiếp theo bên dưới để khán giả cuộn xem tự nhiên).
+5. Sau tiết mục, **nhấn giữ 1 giây chỉ trên thanh tiêu đề trên cùng** (`Bài viết`) để quay về màn hình chờ. Nhấn giữ vào ảnh hoặc vùng khác sẽ không reset.
+
+### Cá nhân hóa cho thật tự nhiên
+Mọi thông tin chỉnh trong [config.js](config.js):
+- `username`, `displayName`, `bio`, `stats`: thông tin trang cá nhân.
+- `avatar`: chép ảnh đại diện thật vào `img/avatar.jpg` rồi đổi `avatar: 'img/avatar.jpg'`.
+- `fillers[].img`: chép ảnh cá nhân của bạn vào `img/feed/` rồi thêm `img: 'img/feed/1.jpg'` vào từng mục (khi có `img`, ô lưới hiển thị ảnh thật thay vì nền màu + emoji).
+- `fake.category`, `fake.location`, `fake.highlights`, `fake.nextPost`: dòng phụ, địa điểm, tin nổi bật và bài kế tiếp.
+- `postDate` / `dates`: ngày đăng cũ chung hoặc riêng từng lá bài (`YYYY-MM-DD`).
+- `fake.dateFormat`: `'vi'` (`12 tháng 6, 2021`) hoặc `'en'` (`June 12, 2021`).
+
+Sau mỗi lần sửa nội dung hoặc thay ảnh, nhớ tăng phiên bản `CACHE` trong `sw.js` (ví dụ `loi-tien-doan-v4`) rồi mở app khi có mạng để cập nhật bộ nhớ đệm.
+
+## 9. Phương án thay thế: Diễn trên Instagram thật (`mode: 'ig'`)
+
+Nếu muốn diễn trực tiếp trên Instagram thật (lưu trữ 52 bài và bỏ lưu trữ thủ công), đổi `mode: 'ig'` trong `config.js`. Khi đó web app **mây** đóng vai trò bàn phím nhập mã kín đáo và không mở bài đăng nội bộ.
 
 ### Chuẩn bị ảnh & đăng bài
 1. Chạy lệnh tạo 52 ảnh JPG 1080×1080 có **tem ngày kiểu máy phim** (`'21 6 12`) và tệp hướng dẫn:
